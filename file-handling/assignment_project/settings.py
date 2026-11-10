@@ -1,9 +1,9 @@
+"""Settings for the File Handling learning project."""
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# For local practice only. Use a private key and DEBUG=False in production.
-SECRET_KEY = "django-insecure-file-handling-practice-key-change-before-deployment"
+SECRET_KEY = "django-insecure-file-handling-learning-project-change-before-deployment"
 DEBUG = True
 ALLOWED_HOSTS = []
 
@@ -14,7 +14,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "assignment",
+    "assignments",
 ]
 
 MIDDLEWARE = [
@@ -45,6 +45,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "assignment_project.wsgi.application"
+ASGI_APPLICATION = "assignment_project.asgi.application"
 
 DATABASES = {
     "default": {
@@ -65,7 +66,10 @@ TIME_ZONE = "Asia/Kolkata"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Uploaded files are saved inside BASE_DIR / "media" during local development.
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 

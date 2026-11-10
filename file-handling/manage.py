@@ -10,8 +10,8 @@ def main():
         from django.core.management import execute_from_command_line
     except ImportError as exc:
         raise ImportError(
-            "Django could not be imported. Activate your virtual environment and "
-            "install the requirements with: python -m pip install -r requirements.txt"
+            "Couldn't import Django. Is it installed and available on your PYTHONPATH? "
+            "Did you activate your virtual environment?"
         ) from exc
     execute_from_command_line(sys.argv)
 

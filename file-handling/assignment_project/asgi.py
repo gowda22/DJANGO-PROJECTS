@@ -1,4 +1,3 @@
-"""ASGI config for assignment_project."""
 import os
 from django.core.asgi import get_asgi_application
 
