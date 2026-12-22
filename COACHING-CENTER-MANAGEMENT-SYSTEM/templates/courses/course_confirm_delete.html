@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Delete Course | BrightPath{% endblock %}
+{% block content %}
+<div class="form-card"><h1>Delete Course</h1><p>Are you sure you want to delete <strong>{{ course.name }}</strong>?</p><p class="muted">A course linked to an enrollment cannot be deleted.</p><form method="post">{% csrf_token %}<div class="form-actions"><button class="btn btn-danger" type="submit">Yes, delete</button><a class="btn btn-light" href="{% url 'course_list' %}">Cancel</a></div></form></div>
+{% endblock %}

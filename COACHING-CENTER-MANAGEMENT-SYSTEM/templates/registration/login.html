@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Login | BrightPath{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to manage the coaching center.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button class="btn btn-primary full-width" type="submit">Login</button>
+    </form>
+    <p class="hint">Ask the center administrator to create your staff account.</p>
+</div>
+{% endblock %}

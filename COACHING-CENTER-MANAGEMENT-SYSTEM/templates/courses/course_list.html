@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Courses | BrightPath{% endblock %}
+{% block content %}
+<div class="page-heading heading-row"><div><p class="eyebrow">ACADEMY</p><h1>Courses</h1><p class="muted">Manage the courses offered by your center.</p></div>{% if user.is_staff %}<a class="btn btn-primary" href="{% url 'course_add' %}">+ Add Course</a>{% endif %}</div>
+<section class="panel">
+{% if courses %}
+<div class="table-wrap"><table><thead><tr><th>Course</th><th>Duration</th><th>Fees</th><th>Description</th>{% if user.is_staff %}<th>Actions</th>{% endif %}</tr></thead><tbody>
+{% for course in courses %}<tr><td class="strong">{{ course.name }}</td><td>{{ course.duration }}</td><td>₹{{ course.fees }}</td><td>{{ course.description|default:'—'|truncatechars:55 }}</td>{% if user.is_staff %}<td class="actions"><a href="{% url 'course_edit' course.id %}">Edit</a><a class="delete-link" href="{% url 'course_delete' course.id %}">Delete</a></td>{% endif %}</tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty-state">No courses added yet.</p>{% endif %}
+</section>
+{% endblock %}

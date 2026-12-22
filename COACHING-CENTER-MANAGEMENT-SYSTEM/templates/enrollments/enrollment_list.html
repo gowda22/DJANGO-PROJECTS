@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Enrollments | BrightPath{% endblock %}
+{% block content %}
+<div class="page-heading heading-row"><div><p class="eyebrow">ACADEMY</p><h1>Enrollments</h1><p class="muted">Connect students with the courses they attend.</p></div>{% if user.is_staff %}<a class="btn btn-primary" href="{% url 'enrollment_add' %}">+ Add Enrollment</a>{% endif %}</div>
+<section class="panel">
+{% if enrollments %}<div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Enrollment Date</th><th>Status</th>{% if user.is_staff %}<th>Actions</th>{% endif %}</tr></thead><tbody>
+{% for enrollment in enrollments %}<tr><td class="strong">{{ enrollment.student.full_name }}</td><td>{{ enrollment.course.name }}</td><td>{{ enrollment.enrollment_date|date:'d M Y' }}</td><td><span class="status {{ enrollment.status }}">{{ enrollment.get_status_display }}</span></td>{% if user.is_staff %}<td class="actions"><a href="{% url 'enrollment_edit' enrollment.id %}">Edit</a><a class="delete-link" href="{% url 'enrollment_delete' enrollment.id %}">Delete</a></td>{% endif %}</tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty-state">No enrollments added yet.</p>{% endif %}
+</section>
+{% endblock %}
